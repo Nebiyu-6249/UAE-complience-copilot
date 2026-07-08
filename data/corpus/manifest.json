@@ -1,0 +1,170 @@
+{
+  "fta_vat_guide.pdf": {
+    "title": "Federal Tax Authority — Value Added Tax (VAT) Guide",
+    "instrument": "Based on Federal Decree-Law No. 8 of 2017 on Value Added Tax and its Executive Regulation (Cabinet Decision No. 52 of 2017)",
+    "sections": [
+      {
+        "article": "Article 2",
+        "title": "Scope of Tax",
+        "page": 1
+      },
+      {
+        "article": "Article 3",
+        "title": "Standard Rate of VAT",
+        "page": 1
+      },
+      {
+        "article": "Article 13",
+        "title": "Mandatory Tax Registration",
+        "page": 1
+      },
+      {
+        "article": "Article 17",
+        "title": "Voluntary Tax Registration",
+        "page": 1
+      },
+      {
+        "article": "Article 21",
+        "title": "Tax Deregistration",
+        "page": 1
+      },
+      {
+        "article": "Article 45",
+        "title": "Supplies Subject to the Zero Rate",
+        "page": 1
+      },
+      {
+        "article": "Article 46",
+        "title": "Exempt Supplies",
+        "page": 1
+      },
+      {
+        "article": "Article 62",
+        "title": "Tax Period and Filing (Executive Regulation)",
+        "page": 2
+      },
+      {
+        "article": "Article 65",
+        "title": "Obligation to Issue Tax Invoices",
+        "page": 2
+      },
+      {
+        "article": "Article 76",
+        "title": "Administrative Penalties",
+        "page": 2
+      }
+    ]
+  },
+  "fta_corporate_tax_guide.pdf": {
+    "title": "Federal Tax Authority — Corporate Tax Guide",
+    "instrument": "Based on Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses",
+    "sections": [
+      {
+        "article": "Article 3",
+        "title": "Corporate Tax Rate",
+        "page": 1
+      },
+      {
+        "article": "Article 4",
+        "title": "Exempt Persons",
+        "page": 1
+      },
+      {
+        "article": "Article 11",
+        "title": "Taxable Person",
+        "page": 1
+      },
+      {
+        "article": "Article 18",
+        "title": "Qualifying Free Zone Person",
+        "page": 1
+      },
+      {
+        "article": "Article 21",
+        "title": "Small Business Relief",
+        "page": 1
+      },
+      {
+        "article": "Article 51",
+        "title": "Tax Registration",
+        "page": 1
+      },
+      {
+        "article": "Article 53",
+        "title": "Tax Returns and Payment",
+        "page": 2
+      },
+      {
+        "article": "Article 69",
+        "title": "Effective Date",
+        "page": 2
+      },
+      {
+        "article": "Article 70",
+        "title": "Natural Persons Turnover Threshold",
+        "page": 2
+      }
+    ]
+  },
+  "mohre_labour_law_guide.pdf": {
+    "title": "Ministry of Human Resources & Emiratisation — Labour Relations Guide",
+    "instrument": "Based on Federal Decree-Law No. 33 of 2021 on the Regulation of Labour Relations and its Executive Regulation",
+    "sections": [
+      {
+        "article": "Article 9",
+        "title": "Probationary Period",
+        "page": 1
+      },
+      {
+        "article": "Article 17",
+        "title": "Working Hours",
+        "page": 1
+      },
+      {
+        "article": "Article 19",
+        "title": "Overtime",
+        "page": 1
+      },
+      {
+        "article": "Article 28",
+        "title": "Public Holidays and Weekly Rest",
+        "page": 1
+      },
+      {
+        "article": "Article 29",
+        "title": "Annual Leave",
+        "page": 1
+      },
+      {
+        "article": "Article 30",
+        "title": "Maternity Leave",
+        "page": 1
+      },
+      {
+        "article": "Article 31",
+        "title": "Sick Leave",
+        "page": 2
+      },
+      {
+        "article": "Article 42",
+        "title": "Termination of the Employment Contract",
+        "page": 2
+      },
+      {
+        "article": "Article 43",
+        "title": "Notice Period for Termination",
+        "page": 2
+      },
+      {
+        "article": "Article 47",
+        "title": "Termination by the Worker without Notice",
+        "page": 2
+      },
+      {
+        "article": "Article 51",
+        "title": "End of Service Gratuity",
+        "page": 2
+      }
+    ]
+  }
+}

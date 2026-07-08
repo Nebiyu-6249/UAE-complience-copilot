@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+frontend/node_modules
+frontend/.next
+data/index/*.joblib
+data/sources/*.pdf
+docs/screenshots
+.env

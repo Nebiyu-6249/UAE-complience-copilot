@@ -1,0 +1,23 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# System deps for building wheels (psycopg, scikit-learn are wheels; keep slim).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src ./src
+COPY scripts ./scripts
+COPY eval ./eval
+COPY pyproject.toml ./
+RUN chmod +x scripts/entrypoint.sh
+
+ENV PYTHONPATH=src \
+    DATABASE_URL=postgresql://uae:uae@postgres:5432/uae_copilot
+
+EXPOSE 8000
+ENTRYPOINT ["bash", "scripts/entrypoint.sh"]

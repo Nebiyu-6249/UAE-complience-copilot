@@ -1,0 +1,108 @@
+name: eval
+
+# Regression gate: any change to retrieval, prompts, the agent, guardrails, the
+# ingest/corpus scripts, or the eval set re-runs the full pipeline against the
+# golden set and fails the build if key accuracy metrics regress. A prompt tweak
+# that quietly breaks answers gets caught here.
+on:
+  push:
+    paths:
+      - "src/uae_copilot/retrieval/**"
+      - "src/uae_copilot/agent/**"
+      - "src/uae_copilot/guardrails/**"
+      - "src/uae_copilot/embeddings.py"
+      - "scripts/ingest.py"
+      - "scripts/build_corpus.py"
+      - "eval/**"
+      - "requirements.txt"
+      - ".github/workflows/eval.yml"
+  pull_request:
+    paths:
+      - "src/uae_copilot/retrieval/**"
+      - "src/uae_copilot/agent/**"
+      - "src/uae_copilot/guardrails/**"
+      - "eval/**"
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: uae
+          POSTGRES_PASSWORD: uae
+          POSTGRES_DB: uae_copilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U uae -d uae_copilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://uae:uae@localhost:5432/uae_copilot
+      PYTHONPATH: src
+      # No ANTHROPIC_API_KEY in CI -> the deterministic offline generator/judge
+      # runs, so the suite is reproducible. Add the key as a secret to grade with
+      # Claude as the LLM-as-judge.
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Build corpus + ingest
+        run: |
+          python scripts/build_corpus.py
+          python scripts/ingest.py
+
+      - name: Run evaluation
+        run: python eval/run_eval.py
+
+      - name: Enforce accuracy thresholds (regression gate)
+        run: |
+          python - <<'PY'
+          import json, sys
+          r = json.load(open("eval/results/results.json"))
+          checks = {
+              "retrieval.recall_at_k":        (r["retrieval"]["recall_at_k"],        0.90),
+              "retrieval.precision_at_1":     (r["retrieval"]["precision_at_1"],     0.75),
+              "faithfulness.guardrail_pass":  (r["faithfulness"]["guardrail_pass_rate"], 0.95),
+              "refusal.coverage_accuracy":    (r["refusal"]["coverage_classification_accuracy"], 0.90),
+          }
+          max_hallucination = r["faithfulness"]["citation_hallucination_rate"]
+          failed = []
+          for name, (value, floor) in checks.items():
+              status = "ok" if value >= floor else "FAIL"
+              print(f"  {status:4} {name:32} {value:.3f} (>= {floor})")
+              if value < floor:
+                  failed.append(name)
+          print(f"  {'ok' if max_hallucination <= 0.05 else 'FAIL':4} "
+                f"faithfulness.hallucination_rate  {max_hallucination:.3f} (<= 0.05)")
+          if max_hallucination > 0.05:
+              failed.append("faithfulness.hallucination_rate")
+          if failed:
+              print("\nRegression gate FAILED:", ", ".join(failed))
+              sys.exit(1)
+          print("\nAll accuracy thresholds met.")
+          PY
+
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: eval/results/
